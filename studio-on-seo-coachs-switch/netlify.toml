@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirections SEO : les anciennes URL encore indexées par Google renvoient
+# une 404. On les redirige (301 = redirection permanente) vers les bonnes pages.
+[[redirects]]
+  from = "/cart"
+  to = "/tarifs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cart/*"
+  to = "/tarifs/"
+  status = 301
+  force = true

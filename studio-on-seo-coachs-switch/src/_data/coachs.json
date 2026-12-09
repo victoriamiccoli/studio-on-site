@@ -1,0 +1,81 @@
+{
+  "list": [
+    {
+      "name": "Chloé",
+      "mood": "Solaire",
+      "tag": "Débutant · Dynamique",
+      "p": "Dynamique et solaire. Ses séances débutants donnent envie de revenir, sans jamais te faire sentir à côté.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Sveva",
+      "mood": "Classique",
+      "tag": "Pilates traditionnel · Profondeur",
+      "p": "Le Pilates traditionnel, celui qui travaille en profondeur. Plus classique, plus lent, et redoutablement efficace.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Cédric",
+      "mood": "méthodique",
+      "tag": "Full body · Débutant à avancé",
+      "p": "Méthodique et très pédagogue. Des full body du débutant à l'avancé, avec des mouvements qu'on ne trouve nulle part ailleurs.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Kévin",
+      "mood": "Fitness",
+      "tag": "Full body · Focus abdos",
+      "p": "Des full body bien intenses, avec de gros focus abdos. L'énergie la plus fitness du catalogue.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Louise",
+      "mood": "Athlétique",
+      "tag": "Focus abs · Niveau avancé",
+      "p": "Ses focus abs sont une référence. Niveau avancé, rythme tenu : tu sais pourquoi tu es venu.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Wassi",
+      "mood": "Spicy",
+      "tag": "Spicy · Niveau avancé",
+      "p": "Punchy et spicy. Avec Wassi, ça pulse, ça tremble, ça brûle… tu vas souffrir. Et tu vas en redemander.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    },
+    {
+      "name": "Rebecca",
+      "mood": "Booty Queen",
+      "tag": "Booty · Pulse",
+      "p": "Le booty, c'est sa spécialité. Longues séries, pulses interminables… tes fessiers vont s'en souvenir.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
+    }
+  ]
+}
