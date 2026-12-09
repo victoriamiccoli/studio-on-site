@@ -76,6 +76,28 @@
       "instaLabel": "",
       "youtube": "",
       "youtubeLabel": ""
+    },
+    {
+      "name": "Laure",
+      "mood": "Contrôle",
+      "tag": "Stabilité · Travail profond",
+      "p": "Du contrôle, de la stabilité et un travail musculaire en profondeur. Avec Laure, chaque mouvement compte. Pas besoin d'aller vite pour sentir que ça travaille.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "https://www.youtube.com/@Laureelff",
+      "youtubeLabel": "Laureelff"
+    },
+    {
+      "name": "Eva",
+      "mood": "Power",
+      "tag": "Dynamisme · Renforcement musculaire",
+      "p": "Des séances rythmées, du renforcement et une bonne dose d'intensité. Avec Eva, on ne vient pas pour se reposer.",
+      "image": "",
+      "insta": "",
+      "instaLabel": "",
+      "youtube": "",
+      "youtubeLabel": ""
     }
   ]
 }
