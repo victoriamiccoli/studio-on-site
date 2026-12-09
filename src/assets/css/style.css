@@ -267,6 +267,12 @@ section { padding: clamp(80px, 10vw, 140px) var(--pad); }
 .crew-card--note .crew-card__kick { font: 500 10px var(--f-body); letter-spacing: .2em; text-transform: uppercase; opacity: .55; }
 .crew-card--note h3 { font-family: var(--f-display); font-weight: 600; font-size: clamp(21px, 2.2vw, 27px); line-height: 1.02; letter-spacing: -0.03em; text-transform: uppercase; margin: 0; }
 .crew-card--note p { font: 400 13px/1.55 var(--f-body); opacity: .72; margin: 0; }
+.crew-card__media { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; }
+.crew-card--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,.88) 0%, rgba(12,12,12,.35) 55%, rgba(12,12,12,.12) 100%); z-index: 0; pointer-events: none; }
+.crew-card--photo .crew-card__top, .crew-card--photo .crew-card__body { z-index: 1; }
+.crew-card__links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.crew-card__links a { font: 500 10px var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--vanille); text-decoration: none; opacity: .92; transition: opacity .2s ease; }
+.crew-card__links a:hover { opacity: 1; text-decoration: underline; }
 
 /* Petite phrase discrète au-dessus du curseur de la formule */
 .lvl__hint { font: 400 12.5px var(--f-body); letter-spacing: .01em; color: inherit; opacity: .5; text-align: center; margin: 0 0 16px; }
@@ -631,8 +637,8 @@ strong { font-weight: 600; }
 .switch-sec[data-state="on"] .giant-toggle__word--off { display: none; }
 .switch-sec[data-state="on"] .giant-toggle__word--on { display: block; }
 .switch-panes { position: relative; display: grid; }
-.switch-pane { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; transition: opacity .45s ease, transform .45s ease; }
-.switch-pane[hidden] { display: flex; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(8px); }
+.switch-pane { grid-area: 1 / 1; align-self: start; display: flex; flex-direction: column; gap: 22px; transition: opacity .45s ease, transform .45s ease; }
+.switch-pane[hidden] { display: flex; position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(8px); }
 .switch-pane__h { font-family: var(--f-display); font-weight: 600; font-size: clamp(28px, 3.4vw, 46px); line-height: .96; letter-spacing: -0.035em; text-transform: uppercase; margin: 0; }
 @media (min-width: 901px) { .switch-pane__h { white-space: nowrap; } }
 .switch-pane__list { display: flex; flex-direction: column; gap: 0; list-style: none; padding: 0; margin: 0; }

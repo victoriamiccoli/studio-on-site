@@ -7,6 +7,8 @@ layout: base.njk
 permalink: "/reserver/{{ studio.key }}/"
 eleventyComputed:
   title: "Réserver · {{ studio.name }}"
+  seoTitle: "{% if studio.etat == 'soon' %}{{ studio.name }} · Studio ON{% else %}Pilates Reformer {{ studio.name }} · Studio ON{% endif %}"
+  description: "{% if studio.etat == 'soon' %}Studio ON arrive bientôt dans de nouvelles villes.{% else %}Réserve ta séance de Pilates Reformer à {{ studio.name }} : planning en ligne, abonnements illimités et séances à la carte Studio ON.{% endif %}"
 ---
 
 <section class="page-hero page-hero--reserve">
@@ -15,6 +17,27 @@ eleventyComputed:
 
 {% set isEB = studio.etat == 'earlybird' or studio.etat == 'earlybirdopen' %}
 {% set showPlan = studio.planning and (studio.etat == 'open' or (isEB and studio.showPlanning)) %}
+{% if (studio.etat == 'open' or isEB) and studio.adr %}
+{% set _ap = studio.adr.split('<br>') %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ExerciseGym",
+  "name": "{{ site.name }} – {{ studio.name }}",
+  "url": "https://{{ site.domain }}{{ page.url }}",
+  "telephone": "{{ studio.phone or site.contactPhone }}",
+  "image": "https://{{ site.domain }}{{ studio.image }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ _ap[0] }}",
+    "postalCode": "{% if _ap | length > 1 %}{{ _ap[1].split(' ') | first }}{% endif %}",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "parentOrganization": { "@type": "Organization", "name": "{{ site.name }}" }
+}
+</script>
+{% endif %}
 {% if isEB %}
 <section class="section--dark reveal" style="padding-top: 0; padding-bottom: clamp(24px, 4vw, 44px); text-align:center;">
   <div style="padding-top: 8px;">

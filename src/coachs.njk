@@ -1,8 +1,9 @@
 ---
 layout: base.njk
 title: Coachs
+seoTitle: "Nos coachs de Pilates Reformer · Studio ON Paris"
 permalink: /coachs/
-description: Sept coachs, sept ADN. Choisis selon ton humeur et tes objectifs.
+description: "Rencontre les coachs Studio ON qui guident les séances de Pilates Reformer. Chaque coach son ADN : choisis selon ton humeur et tes objectifs."
 ---
 
 {% if not pages.coachs.hideHero %}
@@ -13,28 +14,33 @@ description: Sept coachs, sept ADN. Choisis selon ton humeur et tes objectifs.
 </section>
 {% endif %}
 
-{% if not pages.coachs.hideGallery %}
-<section class="section--dark reveal">
-  <div class="coachs">
+{% if not pages.coachs.hideCoachs %}
+<section class="section--dark reveal blk--crew">
+  <div class="crew">
     {% for c in coachs.list %}
-    <article class="coach{% if c.dark %} coach--dark{% endif %}">
-      {% if c.image %}<span class="coach__media{% if c.imgBlur %} is-blur{% endif %}" style="background-image:url('{{ c.image }}'){% if c.imgBlur %}; --imgblur:{{ c.imgBlurAmount or 8 }}px{% endif %}"></span>{% if c.imgDark or c.imgHatch %}<span class="coach__fx{% if c.imgDark %} is-dark{% endif %}{% if c.imgHatch %} is-hatch{% endif %}"></span>{% endif %}{% else %}<span class="coach__ph">{{ c.name }}</span>{% endif %}
-      <div class="coach__body">
-        <div class="coach__h">{{ c.name }}</div>
-        <div class="coach__tag">{{ c.tag }}</div>
-        {% if c.insta %}<a class="coach__insta" href="{{ c.insta }}" target="_blank" rel="noopener">{{ c.instaLabel or "Instagram" }}</a>{% endif %}
+    <article class="crew-card{% if c.image %} crew-card--photo{% endif %}">
+      {% if c.image %}<span class="crew-card__media" style="background-image:url('{{ c.image }}')"></span>{% else %}<span class="crew-card__initial" aria-hidden="true">{{ c.initial or c.name | truncate(1, true, "") }}</span>{% endif %}
+      <div class="crew-card__top">{% if c.mood %}<span class="crew-card__mood">{{ c.mood }}</span>{% endif %}</div>
+      <div class="crew-card__body">
+        {% if c.name %}<h3 class="crew-card__name">{{ c.name }}</h3>{% endif %}
+        {% if c.tag %}<span class="crew-card__tag">{{ c.tag }}</span>{% endif %}
+        {% if c.p %}<p class="crew-card__p">{{ c.p | safe }}</p>{% endif %}
+        {% if c.insta or c.youtube %}
+        <div class="crew-card__links">
+          {% if c.insta %}<a href="{{ c.insta }}" target="_blank" rel="noopener">{{ c.instaLabel or "Instagram" }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if c.youtube %}<a href="{{ c.youtube }}" target="_blank" rel="noopener">{{ c.youtubeLabel or "YouTube" }} <span aria-hidden="true">↗</span></a>{% endif %}
+        </div>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
-    <article class="coach coach--dark" style="justify-content: flex-start; padding: 24px;">
-      <div class="coach__body" style="padding: 0;">
-        <div class="coach__tag" style="color: var(--vanille); opacity: 1; margin-bottom: 14px;">En continu</div>
-        <div style="font-family: var(--f-display); font-weight: 600; font-size: clamp(22px, 2.2vw, 28px); line-height: 1; letter-spacing: -0.025em; text-transform: uppercase;">De nouvelles séances, tout au long de l'année.</div>
-        <div style="font-family: var(--f-display); font-weight: 500; font-size: 14px; line-height: 1.3; letter-spacing: -0.01em; margin-top: 14px;">À vous de voter pour celles que vous voulez voir prochainement sur vos écrans.</div>
-      </div>
+    <article class="crew-card crew-card--note">
+      <span class="crew-card__kick">{{ pages.coachs.noteKick or "En continu" }}</span>
+      <h3>{{ pages.coachs.noteTitle or "De nouvelles séances toute l'année." }}</h3>
+      <p>{{ pages.coachs.noteText or "Encore plein de pépites à venir ! Nouveaux coachs, nouveaux formats : c'est vous qui décidez de ce que vous voulez voir arriver sur vos écrans." }}</p>
     </article>
   </div>
 </section>
 {% endif %}
 
-{% if blocks and blocks.coachs %}{% for block in blocks.coachs %}{% if not block.hidden %}{% include "render-block.njk" %}{% endif %}{% endfor %}{% endif %}
+{% if blocks and blocks.coachs %}{% for block in blocks.coachs %}{% if not block.hidden and block.type != "crew" %}{% include "render-block.njk" %}{% endif %}{% endfor %}{% endif %}

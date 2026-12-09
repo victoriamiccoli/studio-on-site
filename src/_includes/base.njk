@@ -3,9 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} - Pilates Reformer en libre accès{% endif %}</title>
-<meta name="description" content="{{ description or site.tagline }}">
+{% set metaTitle = seoTitle if seoTitle else (title + ' · ' + site.name if title else site.name + ' - Pilates Reformer en libre accès') %}
+{% set metaDesc = description or site.tagline %}
+<title>{{ metaTitle }}</title>
+<meta name="description" content="{{ metaDesc }}">
 {% if noindex or (pages[page.fileSlug] and pages[page.fileSlug].masquee) %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="https://{{ site.domain }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{ metaTitle }}">
+<meta property="og:description" content="{{ metaDesc }}">
+<meta property="og:url" content="https://{{ site.domain }}{{ page.url }}">
+<meta property="og:image" content="https://{{ site.domain }}{{ site.ogImage or site.logoImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ metaTitle }}">
+<meta name="twitter:description" content="{{ metaDesc }}">
+<meta name="twitter:image" content="https://{{ site.domain }}{{ site.ogImage or site.logoImage }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ site.name }}",
+  "url": "https://{{ site.domain }}/",
+  "logo": "https://{{ site.domain }}{{ site.logoImage }}",
+  "telephone": "{{ site.contactPhone }}"
+}
+</script>
 <link rel="icon" href="/assets/favicon/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png?v=3">

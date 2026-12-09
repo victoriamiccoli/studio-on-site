@@ -430,19 +430,21 @@ collections:
         label: "Liste des coachs"
         file: "src/_data/coachs.json"
         fields:
-          - label: "Coachs"
+          - label: "Mes coachs"
             name: "list"
             widget: "list"
-            summary: "{{fields.name}}"
+            summary: "{{fields.name}} — {{fields.mood}}"
+            label_singular: "Coach"
             fields:
               - { label: "Nom", name: "name", widget: "string" }
-              - { label: "Spécialité", name: "tag", widget: "string" }
-              - { label: "Photo", name: "image", widget: "image", required: false }
-              - { label: "Flouter la photo", name: "imgBlur", widget: "boolean", default: false, required: false }
-              - { label: "Intensité du flou (px, ex. 8)", name: "imgBlurAmount", widget: "number", required: false, value_type: "int" }
-              - { label: "Assombrir la photo", name: "imgDark", widget: "boolean", default: false, required: false }
-              - { label: "Hachures sur la photo", name: "imgHatch", widget: "boolean", default: false, required: false }
-              - { label: "Instagram (lien, optionnel)", name: "insta", widget: "string", required: false, hint: "Ex. https://instagram.com/le.compte" }
+              - { label: "Bulle (badge humeur, ex. Solaire, Booty Queen)", name: "mood", widget: "string", required: false }
+              - { label: "Spécialité (petit texte sous le nom, ex. Booty · Pulse)", name: "tag", widget: "string", required: false }
+              - { label: "Description", name: "p", widget: "text", required: false }
+              - { label: "Photo (optionnel — sinon la 1re lettre du prénom s'affiche en fond)", name: "image", widget: "image", required: false }
+              - { label: "Instagram (lien, optionnel)", name: "insta", widget: "string", required: false, hint: "Ex. https://instagram.com/le.compte — s'ouvre dans un nouvel onglet" }
+              - { label: "Texte du lien Instagram (optionnel — défaut : Instagram)", name: "instaLabel", widget: "string", required: false }
+              - { label: "YouTube (lien, optionnel)", name: "youtube", widget: "string", required: false, hint: "Ex. https://youtube.com/@Laureelff — s'ouvre dans un nouvel onglet" }
+              - { label: "Texte du lien YouTube (optionnel — défaut : YouTube)", name: "youtubeLabel", widget: "string", required: false }
               - { label: "Instagram (texte affiché)", name: "instaLabel", widget: "string", required: false, hint: "Ex. @le.compte — défaut : Instagram" }
               - { label: "Fond sombre", name: "dark", widget: "boolean", default: false }
 
