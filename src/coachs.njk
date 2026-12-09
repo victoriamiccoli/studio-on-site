@@ -15,6 +15,9 @@ description: "Rencontre les coachs Studio ON qui guident les séances de Pilates
 {% endif %}
 
 {% if not pages.coachs.hideCoachs %}
+{% set _n = coachs.list | length %}
+{% set _s4 = (4 - (_n % 4)) if (_n % 4) else 4 %}
+{% set _s2 = (2 - (_n % 2)) if (_n % 2) else 2 %}
 <section class="section--dark reveal blk--crew">
   <div class="crew">
     {% for c in coachs.list %}
@@ -27,17 +30,19 @@ description: "Rencontre les coachs Studio ON qui guident les séances de Pilates
         {% if c.p %}<p class="crew-card__p">{{ c.p | safe }}</p>{% endif %}
         {% if c.insta or c.youtube %}
         <div class="crew-card__links">
-          {% if c.insta %}<a href="{{ c.insta }}" target="_blank" rel="noopener">{{ c.instaLabel or "Instagram" }} <span aria-hidden="true">↗</span></a>{% endif %}
-          {% if c.youtube %}<a href="{{ c.youtube }}" target="_blank" rel="noopener">{{ c.youtubeLabel or "YouTube" }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if c.youtube %}<p class="crew-card__ytline">Découvre sa chaîne YouTube <a href="{{ c.youtube }}" target="_blank" rel="noopener">{{ c.youtubeLabel or "ici" }} <span aria-hidden="true">↗</span></a></p>{% endif %}
+          {% if c.insta %}<a class="crew-card__insta" href="{{ c.insta }}" target="_blank" rel="noopener">{{ c.instaLabel or "Instagram" }} <span aria-hidden="true">↗</span></a>{% endif %}
         </div>
         {% endif %}
       </div>
     </article>
     {% endfor %}
-    <article class="crew-card crew-card--note">
-      <span class="crew-card__kick">{{ pages.coachs.noteKick or "En continu" }}</span>
-      <h3>{{ pages.coachs.noteTitle or "De nouvelles séances toute l'année." }}</h3>
-      <p>{{ pages.coachs.noteText or "Encore plein de pépites à venir ! Nouveaux coachs, nouveaux formats : c'est vous qui décidez de ce que vous voulez voir arriver sur vos écrans." }}</p>
+    <article class="crew-card crew-card--note" style="--s4:{{ _s4 }};--s2:{{ _s2 }};">
+      <div class="crew-card__top"><span class="crew-card__kick">{{ pages.coachs.noteKick or "En continu" }}</span></div>
+      <div class="crew-card__body">
+        <h3>{{ pages.coachs.noteTitle or "De nouvelles séances toute l'année." }}</h3>
+        <p>{{ pages.coachs.noteText or "Encore plein de pépites à venir ! Nouveaux coachs, nouveaux formats : c'est vous qui décidez de ce que vous voulez voir arriver sur vos écrans." }}</p>
+      </div>
     </article>
   </div>
 </section>
